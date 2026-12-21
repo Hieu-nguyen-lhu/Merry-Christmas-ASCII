@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+output/
+*.mp4
+*.wav
+.env
+.ruff_cache/
