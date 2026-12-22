@@ -5,3 +5,13 @@ output/
 *.wav
 .env
 .ruff_cache/
+renders/
+*.m4a
+*.avi
+*.npy
+*.log
+*.err
+*.partial
+**/board.jpg
+**/end*.png
+**/check*.jpg

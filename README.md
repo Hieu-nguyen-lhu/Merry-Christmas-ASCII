@@ -1,39 +1,69 @@
 # Merry Christmas ASCII
 
-Four animated Christmas cards made with Python, OpenGL and synthesized music. Each folder runs on its own. No input video, sound files or web server required.
+Nine animated Christmas scenes in Python. Watch the park light up, follow the night train or unwrap a toy in Santa’s workshop. The code draws each frame and synthesizes the music and sound effects locally.
 
-![Four scenes rendered from the Python source](preview.jpg)
+![Christmas Wonderland at night](Wonderland-Smooth/preview.jpg)
 
-| Scene | Cảnh | Duration |
-| --- | --- | --- |
-| [Grand Hall](01-grand-hall) | Đại sảnh cổ tích | 34 s |
-| [Christmas Village](02-christmas-village) | Làng Giáng sinh | 32 s |
-| [Northern Lights](03-northern-lights) | Đêm cực quang | 40 s |
-| [Snow Globe](04-snow-globe) | Quả cầu tuyết | 36 s |
+## Chọn bản để tải
+
+**[Tải toàn bộ mã nguồn ZIP](https://github.com/Hieu-nguyen-lhu/Merry-Christmas-ASCII/archive/refs/heads/main.zip)** rồi giải nén. Mỗi bộ có hướng dẫn riêng. Bạn có thể dùng chung một môi trường Python cho tất cả các cảnh.
+
+| Bộ mã | Nội dung | Đầu ra |
+|---|---|---|
+| [Wonderland · Bản ngang mới nhất](Wonderland-TikTok/) | Công viên lên đèn, lưới ASCII giảm vân khi thu nhỏ | 1920 × 1080, 30 và 60 fps, 60 giây |
+| [Wonderland · Xem trực tiếp và bản dọc](Wonderland-Smooth/) | Bông tuyết đánh thức công viên, đu quay và pháo hoa | Dọc hoặc ngang, 60 fps, 60 giây |
+| [Winterlight](Winterlight/) | 1. Tàu đêm · 2. Lâu đài pha lê · 3. Xưởng quà · 4. Ngân hà Noel | Dọc và ngang, 60 fps, 22 giây |
+| [Bốn thiệp gốc](#classic) | Đại sảnh, làng tuyết, cực quang và quả cầu tuyết | Dọc, 60 fps, 32–40 giây |
 
 ## Chạy trên Windows
 
-Chọn **Code → Download ZIP**, giải nén rồi mở PowerShell trong thư mục dự án. Dùng Python 3.11 64-bit và driver hỗ trợ OpenGL 3.3. Chỉ cần cài thư viện một lần cho cả bốn cảnh.
+Dùng Python 3.11 64-bit, Tkinter và driver hỗ trợ OpenGL 3.3. Mở PowerShell trong thư mục có README này và chạy một lần.
 
 ~~~powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+~~~
+
+Chọn một lệnh để xem trực tiếp. Nhấn Esc để đóng cửa sổ.
+
+~~~powershell
+.\.venv\Scripts\python.exe Wonderland-Smooth/play.py
+.\.venv\Scripts\python.exe Winterlight/play.py 3 --wide
 .\.venv\Scripts\python.exe 01-grand-hall/main.py --preview
 ~~~
 
-Đổi tên thư mục trong lệnh cuối để chọn cảnh khác. Nhấn Esc để đóng. Cửa sổ xem thử cần Tkinter, có nhạc trên Windows và có thể bỏ qua khung hình nếu máy dựng chậm.
+### Xuất video
+
+Chạy từng lệnh theo nhu cầu. Lệnh đầu dựng cả hai bản ngang của công viên. Lệnh thứ hai dựng bản dọc. Hai lệnh sau xuất tàu đêm và làng tuyết.
 
 ~~~powershell
+.\.venv\Scripts\python.exe Wonderland-TikTok/export.py
+.\.venv\Scripts\python.exe Wonderland-Smooth/render.py tall
+.\.venv\Scripts\python.exe Winterlight/run.py 1
 .\.venv\Scripts\python.exe 02-christmas-village/main.py
-.\.venv\Scripts\python.exe 03-northern-lights/main.py --still 35
-.\.venv\Scripts\python.exe 04-snow-globe/main.py --fps 6
 ~~~
 
-Lệnh đầu xuất MP4 dọc 1080 × 1920 ở 60 fps có nhạc và hiệu ứng. Lệnh thứ hai lưu PNG ở giây 35. Lệnh cuối tạo video nháp 6 fps. Kết quả nằm trong thư mục **output** của từng cảnh. Lần xuất sau sẽ thay file cùng tên nên hãy đổi tên bản bạn muốn giữ. Xuất video có thể mất vài phút.
+Bản ngang mới nhất nằm trong Wonderland-TikTok. Các bản còn lại nằm trong **renders** hoặc **output** của từng bộ. Sao lưu video cần giữ trước khi chạy lại vì các lệnh xuất ghi đè tệp cùng tên. Tốc độ xem thử phụ thuộc máy. Khi xuất, chương trình dựng đủ từng khung hình.
 
-## Quick start for one scene
+## Winterlight
 
-Copy any single scene directory and open a terminal inside it. Use Python 3.11 in a virtual environment with OpenGL 3.3 or newer.
+[Hướng dẫn chọn cảnh, chỉnh màu và dựng cả hai tỷ lệ](Winterlight/README.md)
+
+![Four Winterlight scenes in landscape and portrait](Winterlight/preview.jpg)
+
+<a id="classic"></a>
+## Bốn thiệp gốc
+
+![Four classic Christmas cards](preview.jpg)
+
+| Scene | Cảnh | Duration |
+| --- | --- | --- |
+| [Grand Hall](01-grand-hall/) | Đại sảnh cổ tích | 34 s |
+| [Christmas Village](02-christmas-village/) | Làng Giáng sinh | 32 s |
+| [Northern Lights](03-northern-lights/) | Đêm cực quang | 40 s |
+| [Snow Globe](04-snow-globe/) | Quả cầu tuyết | 36 s |
+
+Each classic folder runs independently. Inside one folder, use Python 3.11 with OpenGL 3.3 or newer.
 
 ~~~sh
 python -m pip install -r requirements.txt
@@ -42,23 +72,15 @@ python main.py --still 28
 python main.py
 ~~~
 
-Preview uses Tkinter and follows the wall clock. Press Esc to exit. Preview sound is Windows-only. Default export writes every frame at 60 fps with stereo sound to **output/**. Use **--fps 6** for drafts. Export replaces the previous MP4 for that scene. FFmpeg is supplied by imageio-ffmpeg on supported platforms. Tested on Windows.
+## Tùy chỉnh và bản lưu
 
-## Customize / Tùy chỉnh
+- Đổi lời chúc trong **screen.py** hoặc **display.py**. Chọn phông hỗ trợ tiếng Việt nếu thêm dấu. Kiểm tra cả hai chiều khung hình khi thay văn bản dài.
+- Sửa chuyển động và thời điểm bật đèn trong **park.py**, **winter.py** hoặc **film.py**. Giai điệu nằm trong **music.py**.
+- [Các bản có lời chúc tiếng Việt và bản tiếng Anh ban đầu](film/) dùng cấu trúc thư mục gốc.
+- [Wonderland bản đầu](archive/Wonderland/) và [Wonderland phiên bản đêm lên đèn](archive/Wonderland-Lights/) được giữ lại để so sánh chuyển động.
 
-| File | What to edit |
-| --- | --- |
-| main.py | Preview and export settings / Xem thử và xuất video |
-| art.py | Tree, architecture, colors / Cây thông, cảnh vật, màu sắc |
-| film.py | Motion, snowfall, timeline / Chuyển động và thời điểm xuất hiện |
-| display.py | Letters, glyphs and glow / Chữ, ký tự ASCII và ánh sáng |
-| music.py | Notes and chords / Giai điệu và hợp âm |
-| effects.py | Bells, wind and sound cues / Hiệu ứng âm thanh |
-
-Trong **display.py**, tìm **Merry** và **Christmas** để đổi hai dòng chữ. Nên dùng lời chúc ngắn vì các chữ xuất hiện lần lượt. Các thư mục có bản sao riêng của mã dựng cảnh, nên sửa cảnh này không làm thay đổi cảnh khác.
-
-The original look uses Script MT Bold and Consolas Bold. Fonts are not bundled. Set **TITLE_FONT** and **ASCII_FONT** to local font file paths if needed. Fallback fonts and GPU differences can change appearance. For Vietnamese greetings, choose a font with Vietnamese accents.
+Windows previews use Tkinter and play sound locally. Exports use FFmpeg from imageio-ffmpeg. The fonts are not bundled. Older versions require the Windows fonts listed in their READMEs. Video quality after an upload depends on the platform.
 
 ## License
 
-[MIT](LICENSE). Please keep the copyright and permission notice when sharing the source.
+[MIT](LICENSE). Keep the copyright and permission notice when sharing the code.
